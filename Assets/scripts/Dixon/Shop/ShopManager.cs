@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,7 +8,6 @@ public class ShopManager : MonoBehaviour
 {
     [Header("Shop Data")]
     [SerializeField] private List<ShopItemData> allItems = new List<ShopItemData>();
-    [SerializeField] private int startingGold = 1500;
 
     [Header("Grid & Prefab")]
     [SerializeField] private ShopItemCardUI itemCardPrefab;
@@ -19,6 +19,10 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private Button healthTabButton;
     [SerializeField] private Button miscTabButton;
 
+    [Header("Tab Colors")]
+    [SerializeField] private Color activeTabColor = new Color(1f, 0.85f, 0.25f, 1f);
+    [SerializeField] private Color inactiveTabColor = Color.white;
+
     [Header("Details Panel UI")]
     [SerializeField] private Image previewIcon;
     [SerializeField] private TextMeshProUGUI itemNameText;
@@ -27,18 +31,38 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private Button buyButton;
     [SerializeField] private TextMeshProUGUI buyButtonText;
 
-    [Header("Optional Currency Display")]
+    [Header("Currency Display")]
     [SerializeField] private TextMeshProUGUI currencyText;
 
-    private int currentGold;
     private ItemCategory currentCategory = ItemCategory.Attack;
     private ShopItemData selectedItem;
     private readonly HashSet<ShopItemData> ownedUniqueItems = new HashSet<ShopItemData>();
+    private readonly List<ShopItemCardUI> spawnedCards = new List<ShopItemCardUI>();
+    private Coroutine previewBounceRoutine;
+
+    private void OnEnable()
+    {
+        if (CurrencyManager.Instance != null)
+        {
+            CurrencyManager.Instance.OnGoldChanged += HandleGoldChanged;
+            HandleGoldChanged(CurrencyManager.Instance.CurrentGold);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (CurrencyManager.Instance != null)
+        {
+            CurrencyManager.Instance.OnGoldChanged -= HandleGoldChanged;
+        }
+    }
 
     private void Start()
     {
-        currentGold = startingGold;
-        UpdateCurrencyUI();
+        if (CurrencyManager.Instance != null)
+        {
+            HandleGoldChanged(CurrencyManager.Instance.CurrentGold);
+        }
 
         if (attackTabButton != null) attackTabButton.onClick.AddListener(() => SelectCategory(ItemCategory.Attack));
         if (magicTabButton != null) magicTabButton.onClick.AddListener(() => SelectCategory(ItemCategory.Magic));
@@ -47,26 +71,51 @@ public class ShopManager : MonoBehaviour
 
         if (buyButton != null) buyButton.onClick.AddListener(TryBuySelectedItem);
 
-      
         ClearDetailsPanel();
         SelectCategory(ItemCategory.Attack);
+    }
+
+    private void HandleGoldChanged(int newGold)
+    {
+        if (currencyText != null)
+        {
+            currencyText.text = $"${newGold}";
+        }
+        RefreshBuyButtonState();
     }
 
     public void SelectCategory(ItemCategory category)
     {
         currentCategory = category;
+        UpdateTabVisuals();
         PopulateGrid();
+    }
+
+    private void UpdateTabVisuals()
+    {
+        SetButtonTint(attackTabButton, currentCategory == ItemCategory.Attack);
+        SetButtonTint(magicTabButton, currentCategory == ItemCategory.Magic);
+        SetButtonTint(healthTabButton, currentCategory == ItemCategory.Health);
+        SetButtonTint(miscTabButton, currentCategory == ItemCategory.Misc);
+    }
+
+    private void SetButtonTint(Button btn, bool isActive)
+    {
+        if (btn == null) return;
+        Image img = btn.GetComponent<Image>();
+        if (img != null) img.color = isActive ? activeTabColor : inactiveTabColor;
     }
 
     private void PopulateGrid()
     {
-        
+        spawnedCards.Clear();
         for (int i = contentParent.childCount - 1; i >= 0; i--)
         {
             Destroy(contentParent.GetChild(i).gameObject);
         }
 
         ShopItemData firstItemInCategory = null;
+        int index = 0;
 
         foreach (ShopItemData item in allItems)
         {
@@ -77,9 +126,11 @@ public class ShopManager : MonoBehaviour
             ShopItemCardUI card = Instantiate(itemCardPrefab, contentParent);
             bool isOwned = item.isUnique && ownedUniqueItems.Contains(item);
             card.Setup(item, isOwned, SelectItem);
+            card.PlaySpawnPop(index * 0.025f);
+            spawnedCards.Add(card);
+            index++;
         }
 
-     
         if (firstItemInCategory != null)
         {
             SelectItem(firstItemInCategory);
@@ -94,27 +145,29 @@ public class ShopManager : MonoBehaviour
     {
         selectedItem = item;
 
+        foreach (ShopItemCardUI card in spawnedCards)
+        {
+            card.SetSelected(card.ItemData == item);
+        }
+
         if (previewIcon != null)
         {
             previewIcon.sprite = item.icon;
             previewIcon.enabled = item.icon != null;
+            if (previewIcon.enabled)
+            {
+                if (previewBounceRoutine != null) StopCoroutine(previewBounceRoutine);
+                previewBounceRoutine = StartCoroutine(PunchScaleRoutine(previewIcon.transform, 1.18f, 0.16f));
+            }
         }
 
-        if (itemNameText != null)
-        {
-            itemNameText.text = item.itemName;
-        }
+        if (itemNameText != null) itemNameText.text = item.itemName;
 
         if (itemDescText != null)
         {
-            if (string.IsNullOrWhiteSpace(item.specialEffectDescription))
-            {
-                itemDescText.text = item.statsDescription;
-            }
-            else
-            {
-                itemDescText.text = $"{item.statsDescription}\n\n{item.specialEffectDescription}";
-            }
+            itemDescText.text = string.IsNullOrWhiteSpace(item.specialEffectDescription)
+                ? item.statsDescription
+                : $"{item.statsDescription}\n\n{item.specialEffectDescription}";
         }
 
         RefreshBuyButtonState();
@@ -125,17 +178,13 @@ public class ShopManager : MonoBehaviour
         if (selectedItem == null) return;
 
         bool isOwned = selectedItem.isUnique && ownedUniqueItems.Contains(selectedItem);
-        bool canAfford = currentGold >= selectedItem.price;
+        bool canAfford = CurrencyManager.Instance != null && CurrencyManager.Instance.HasEnoughGold(selectedItem.price);
 
         if (detailsPriceText != null)
-        {
             detailsPriceText.text = isOwned ? "OWNED" : $"${selectedItem.price}";
-        }
 
         if (buyButton != null)
-        {
             buyButton.interactable = !isOwned && canAfford;
-        }
 
         if (buyButtonText != null)
         {
@@ -147,12 +196,12 @@ public class ShopManager : MonoBehaviour
 
     private void TryBuySelectedItem()
     {
-        if (selectedItem == null) return;
+        if (selectedItem == null || CurrencyManager.Instance == null) return;
         if (selectedItem.isUnique && ownedUniqueItems.Contains(selectedItem)) return;
-        if (currentGold < selectedItem.price) return;
+        if (!CurrencyManager.Instance.TrySpendGold(selectedItem.price)) return;
 
-        currentGold -= selectedItem.price;
-        UpdateCurrencyUI();
+        if (buyButton != null)
+            StartCoroutine(PunchScaleRoutine(buyButton.transform, 1.12f, 0.14f));
 
         if (selectedItem.isUnique)
         {
@@ -161,7 +210,29 @@ public class ShopManager : MonoBehaviour
         }
 
         RefreshBuyButtonState();
-        Debug.Log($"Purchased: {selectedItem.itemName} (Remaining Gold: {currentGold})");
+    }
+
+    private IEnumerator PunchScaleRoutine(Transform target, float punchScale, float duration)
+    {
+        float half = duration * 0.5f;
+        float elapsed = 0f;
+
+        while (elapsed < half)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            target.localScale = Vector3.Lerp(Vector3.one, Vector3.one * punchScale, elapsed / half);
+            yield return null;
+        }
+
+        elapsed = 0f;
+        while (elapsed < half)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            target.localScale = Vector3.Lerp(Vector3.one * punchScale, Vector3.one, elapsed / half);
+            yield return null;
+        }
+
+        target.localScale = Vector3.one;
     }
 
     private void ClearDetailsPanel()
@@ -173,13 +244,5 @@ public class ShopManager : MonoBehaviour
         if (detailsPriceText != null) detailsPriceText.text = "";
         if (buyButton != null) buyButton.interactable = false;
         if (buyButtonText != null) buyButtonText.text = "BUY";
-    }
-
-    private void UpdateCurrencyUI()
-    {
-        if (currencyText != null)
-        {
-            currencyText.text = $"${currentGold}";
-        }
     }
 }

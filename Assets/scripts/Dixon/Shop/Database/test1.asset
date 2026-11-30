@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a72df8d03c661c43b77ebdb11f86736, type: 3}
   m_Name: test1
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
-  itemName: ATTACK GOD
+  itemName: Blablabla
   category: 0
   icon: {fileID: -1548288261333306064, guid: 965558464f694d541bbc52cd9c935a67, type: 3}
   price: 100
