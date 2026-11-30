@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1257263482322246265}
   - component: {fileID: 4858893064706762296}
   - component: {fileID: 3968000394955558748}
+  - component: {fileID: 731776640611873489}
   m_Layer: 0
   m_Name: bullet 1_0
   m_TagString: Untagged
@@ -167,3 +168,16 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &731776640611873489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8224981805294435984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f645846a159e464cbb046bf41e87583, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bullet2D
+  maxDistance: 15

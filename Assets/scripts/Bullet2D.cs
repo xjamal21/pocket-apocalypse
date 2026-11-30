@@ -5,7 +5,7 @@ public class Bullet2D : MonoBehaviour
     [Header("Range Settings")]
     public float maxDistance = 15f; // Distance in Unity units before bullet disappears
 
-    private Vector2 spawnPosition;
+    private Vector2 spawnPosition; 
 
     void Start()
     {
@@ -26,10 +26,16 @@ public class Bullet2D : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D hitInfo)
     {
-        // Ignore the player so the bullet doesn't vanish on spawn
+        // Bullet ignores the player
         if (hitInfo.CompareTag("Player")) return;
 
-        // Destroy the bullet when it hits any wall or enemy
+        // If it hits an Enemy, destroy the enemy!
+        if (hitInfo.CompareTag("Enemy"))
+        {
+            Destroy(hitInfo.gameObject);
+        }
+
+        // Destroy the bullet on impact (whether it hit an enemy or a wall)
         Destroy(gameObject);
     }
 }
