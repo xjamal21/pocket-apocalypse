@@ -9,7 +9,7 @@ public class FpsLimitStepperUI : MonoBehaviour
     [SerializeField] private TMP_Text fpsValueText;
     [SerializeField] private int[] fpsOptions = { 30, 60, 120, 144, 240, -1 };
 
-    private int currentIndex = 1; // Defaults to 60 FPS
+    private int currentIndex = 1; 
 
     private void OnEnable()
     {

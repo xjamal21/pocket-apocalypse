@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: da0eed905ba471b4a9dfe2d55f1a58b4
+guid: 1b7a16b6e18562b49b47fd03b81925ca
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -145655537671458685
-    second: Unactive Knob_0
+      213: 6303774355288311054
+    second: Gray Tracker Slider_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -115,23 +115,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Unactive Knob_0
+      name: Gray Tracker Slider_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 8
-        width: 36
-        height: 36
+        x: 0
+        y: 0
+        width: 235
+        height: 45
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 15, y: 15, z: 15, w: 15}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 38036896f078afdf0800000000000000
-      internalID: -145655537671458685
+      spriteID: e054d2790618b7750800000000000000
+      internalID: 6303774355288311054
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: b72fb8e21fdff6948949ba88224c8da5
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Unactive Knob_0: -145655537671458685
+      Gray Tracker Slider_0: 6303774355288311054
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

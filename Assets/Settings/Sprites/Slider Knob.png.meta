@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5b60e009f6ffde14986e5f5dff44f3f9
+guid: 8a986cdc2a6600545b28a125caa8ccad
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1536432794723305981
-    second: Unactive Toggle_0
+      213: 8925801269443988873
+    second: Slider Knob_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Unactive Toggle_0
+      name: Slider Knob_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 75
-        height: 50
+        width: 45
+        height: 45
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 306b149738e7daae0800000000000000
-      internalID: -1536432794723305981
+      spriteID: 98d80f0b6f0dedb70800000000000000
+      internalID: 8925801269443988873
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Unactive Toggle_0: -1536432794723305981
+      Slider Knob_0: 8925801269443988873
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
