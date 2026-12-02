@@ -66,4 +66,17 @@ public class InventoryManager : MonoBehaviour
         OnInventoryChanged?.Invoke();
         return true;
     }
+
+    public void SwapSlots(int indexA, int indexB)
+    {
+        if (indexA == indexB) return;
+        if (indexA < 0 || indexA >= OwnedItems.Count) return;
+        if (indexB < 0 || indexB >= OwnedItems.Count) return;
+
+        ShopItemData temp = OwnedItems[indexA];
+        OwnedItems[indexA] = OwnedItems[indexB];
+        OwnedItems[indexB] = temp;
+
+        OnInventoryChanged?.Invoke();
+    }
 }
