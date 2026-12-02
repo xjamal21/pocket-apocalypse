@@ -34,6 +34,9 @@ public class ShopManager : MonoBehaviour
     [Header("Currency Display")]
     [SerializeField] private TextMeshProUGUI currencyText;
 
+    [Header("Inventory Integration")]
+    [SerializeField] private InventoryManager inventoryManager;
+
     private ItemCategory currentCategory = ItemCategory.Attack;
     private ShopItemData selectedItem;
     private readonly HashSet<ShopItemData> ownedUniqueItems = new HashSet<ShopItemData>();
@@ -47,6 +50,11 @@ public class ShopManager : MonoBehaviour
             CurrencyManager.Instance.OnGoldChanged += HandleGoldChanged;
             HandleGoldChanged(CurrencyManager.Instance.CurrentGold);
         }
+
+        if (inventoryManager != null)
+        {
+            inventoryManager.OnInventoryChanged += RefreshBuyButtonState;
+        }
     }
 
     private void OnDisable()
@@ -54,6 +62,11 @@ public class ShopManager : MonoBehaviour
         if (CurrencyManager.Instance != null)
         {
             CurrencyManager.Instance.OnGoldChanged -= HandleGoldChanged;
+        }
+
+        if (inventoryManager != null)
+        {
+            inventoryManager.OnInventoryChanged -= RefreshBuyButtonState;
         }
     }
 
@@ -179,16 +192,18 @@ public class ShopManager : MonoBehaviour
 
         bool isOwned = selectedItem.isUnique && ownedUniqueItems.Contains(selectedItem);
         bool canAfford = CurrencyManager.Instance != null && CurrencyManager.Instance.HasEnoughGold(selectedItem.price);
+        bool hasSpace = inventoryManager == null || inventoryManager.HasFreeSlot();
 
         if (detailsPriceText != null)
             detailsPriceText.text = isOwned ? "OWNED" : $"${selectedItem.price}";
 
         if (buyButton != null)
-            buyButton.interactable = !isOwned && canAfford;
+            buyButton.interactable = !isOwned && canAfford && hasSpace;
 
         if (buyButtonText != null)
         {
             if (isOwned) buyButtonText.text = "OWNED";
+            else if (!hasSpace) buyButtonText.text = "FULL";
             else if (!canAfford) buyButtonText.text = "NOT ENOUGH";
             else buyButtonText.text = "BUY";
         }
@@ -198,7 +213,13 @@ public class ShopManager : MonoBehaviour
     {
         if (selectedItem == null || CurrencyManager.Instance == null) return;
         if (selectedItem.isUnique && ownedUniqueItems.Contains(selectedItem)) return;
+        if (inventoryManager != null && !inventoryManager.HasFreeSlot()) return;
         if (!CurrencyManager.Instance.TrySpendGold(selectedItem.price)) return;
+
+        if (inventoryManager != null)
+        {
+            inventoryManager.AddItem(selectedItem);
+        }
 
         if (buyButton != null)
             StartCoroutine(PunchScaleRoutine(buyButton.transform, 1.12f, 0.14f));
