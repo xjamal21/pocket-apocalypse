@@ -43,6 +43,24 @@ public class InventorySlotInteract : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            if (!HasItem || inventoryManager == null) return;
+            if (currentlySelectedSlot == this)
+                ClearSelection();
+
+            ShopItemData itemToSell = inventoryManager.OwnedItems[slotIndex];
+
+            if (shopManager != null)
+                shopManager.SellItem(itemToSell);
+            else if (CurrencyManager.Instance != null)
+                CurrencyManager.Instance.AddGold(Mathf.Max(1, Mathf.RoundToInt(itemToSell.price * 0.5f)));
+
+            inventoryManager.RemoveItem(itemToSell);
+            return;
+        }
+
         if (eventData.button != PointerEventData.InputButton.Left) return;
 
         if (currentlySelectedSlot == null)

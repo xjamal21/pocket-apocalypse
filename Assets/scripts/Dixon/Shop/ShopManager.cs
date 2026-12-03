@@ -37,6 +37,8 @@ public class ShopManager : MonoBehaviour
     [Header("Inventory Integration")]
     [SerializeField] private InventoryManager inventoryManager;
 
+  
+
     private ItemCategory currentCategory = ItemCategory.Attack;
     private ShopItemData selectedItem;
     private readonly HashSet<ShopItemData> ownedUniqueItems = new HashSet<ShopItemData>();
@@ -265,5 +267,34 @@ public class ShopManager : MonoBehaviour
         if (detailsPriceText != null) detailsPriceText.text = "";
         if (buyButton != null) buyButton.interactable = false;
         if (buyButtonText != null) buyButtonText.text = "BUY";
+    }
+
+
+    [Header("Selling")]
+    [Range(0.1f, 0.95f)]
+    [SerializeField] private float sellRefundMultiplier = 0.5f;
+
+    public int GetSellValue(ShopItemData item)
+    {
+        if (item == null) return 0;
+        return Mathf.Max(1, Mathf.RoundToInt(item.price * sellRefundMultiplier));
+    }
+
+    public void SellItem(ShopItemData item)
+    {
+        if (item == null || CurrencyManager.Instance == null) return;
+
+        int refundAmount = GetSellValue(item);
+        CurrencyManager.Instance.AddGold(refundAmount);
+
+        if (item.isUnique && ownedUniqueItems.Contains(item))
+        {
+            ownedUniqueItems.Remove(item);
+            PopulateGrid();
+        }
+        else
+        {
+            RefreshBuyButtonState();
+        }
     }
 }

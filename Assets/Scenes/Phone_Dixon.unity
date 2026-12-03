@@ -624,6 +624,7 @@ MonoBehaviour:
   buyButtonText: {fileID: 40241661}
   currencyText: {fileID: 556635635}
   inventoryManager: {fileID: 56013759}
+  sellRefundMultiplier: 0.5
 --- !u!114 &56013759
 MonoBehaviour:
   m_ObjectHideFlags: 0
