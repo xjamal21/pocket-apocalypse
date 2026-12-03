@@ -3890,6 +3890,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1814003669}
   - {fileID: 617230258}
   - {fileID: 153914857}
   m_Father: {fileID: 913387723}
@@ -4769,7 +4770,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.65882355, g: 0.79215693, b: 0.9058824, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5186,7 +5187,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 647437735}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1437065682}
+        m_TargetAssemblyTypeName: SettingsBackController, Assembly-CSharp
+        m_MethodName: OnBackClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &647437735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5795,7 +5808,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Toggle Hud
+  m_text: Toggle HUD
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 03252b533440ca147b657ad0265b008e, type: 2}
   m_sharedMaterial: {fileID: -5489092273182935718, guid: 03252b533440ca147b657ad0265b008e, type: 2}
@@ -6486,7 +6499,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 703382871}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1437065681}
+        m_TargetAssemblyTypeName: SettingsJsonManager, Assembly-CSharp
+        m_MethodName: SaveCurrentUIToJson
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &703382871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6648,7 +6673,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.85098046, g: 0.7803922, b: 0.65882355, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6818,6 +6843,7 @@ GameObject:
   - component: {fileID: 749819716}
   - component: {fileID: 749819715}
   - component: {fileID: 749819714}
+  - component: {fileID: 749819718}
   m_Layer: 5
   m_Name: ToggleFpsIndicatorKeyButton
   m_TagString: Untagged
@@ -6949,6 +6975,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 749819712}
   m_CullTransparentMesh: 1
+--- !u!114 &749819718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749819712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f228cf0f45388f4f9f487efe3ef5dfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeybindButtonUI
+  actionName: Toggle FPS Indicator
+  currentKey: 284
+  defaultKey: 284
+  rebindButton: {fileID: 749819715}
+  keyLabelText: {fileID: 1945816300}
+  warningText: {fileID: 1814003670}
+  listeningText: ...
+  cancelKey: 27
+  warningDuration: 2.5
 --- !u!1 &780222195
 GameObject:
   m_ObjectHideFlags: 0
@@ -6962,6 +7009,7 @@ GameObject:
   - component: {fileID: 780222199}
   - component: {fileID: 780222198}
   - component: {fileID: 780222197}
+  - component: {fileID: 780222201}
   m_Layer: 5
   m_Name: PhoneMenuKeyButton
   m_TagString: Untagged
@@ -7093,6 +7141,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 780222195}
   m_CullTransparentMesh: 1
+--- !u!114 &780222201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780222195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f228cf0f45388f4f9f487efe3ef5dfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeybindButtonUI
+  actionName: Phone Menu
+  currentKey: 9
+  defaultKey: 9
+  rebindButton: {fileID: 780222198}
+  keyLabelText: {fileID: 1450535227}
+  warningText: {fileID: 1814003670}
+  listeningText: ...
+  cancelKey: 27
+  warningDuration: 2.5
 --- !u!1 &792237252
 GameObject:
   m_ObjectHideFlags: 0
@@ -7328,6 +7397,7 @@ GameObject:
   - component: {fileID: 834906615}
   - component: {fileID: 834906614}
   - component: {fileID: 834906613}
+  - component: {fileID: 834906617}
   m_Layer: 5
   m_Name: MoveLeftKeyButton
   m_TagString: Untagged
@@ -7459,6 +7529,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 834906611}
   m_CullTransparentMesh: 1
+--- !u!114 &834906617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834906611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f228cf0f45388f4f9f487efe3ef5dfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeybindButtonUI
+  actionName: Move Left
+  currentKey: 97
+  defaultKey: 97
+  rebindButton: {fileID: 834906614}
+  keyLabelText: {fileID: 161854645}
+  warningText: {fileID: 1814003670}
+  listeningText: ...
+  cancelKey: 27
+  warningDuration: 2.5
 --- !u!1 &837209583
 GameObject:
   m_ObjectHideFlags: 0
@@ -7472,6 +7563,7 @@ GameObject:
   - component: {fileID: 837209587}
   - component: {fileID: 837209586}
   - component: {fileID: 837209585}
+  - component: {fileID: 837209589}
   m_Layer: 5
   m_Name: ResolutionDropdown
   m_TagString: Untagged
@@ -7622,6 +7714,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 837209583}
   m_CullTransparentMesh: 1
+--- !u!114 &837209589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 837209583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3adce80b51ea8b4d8b2e3c74e800f45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResolutionDropdownUI
+  resolutionDropdown: {fileID: 837209586}
+  windowModeDropdownUI: {fileID: 0}
 --- !u!1 &887736141
 GameObject:
   m_ObjectHideFlags: 0
@@ -7807,6 +7913,7 @@ GameObject:
   - component: {fileID: 893119567}
   - component: {fileID: 893119566}
   - component: {fileID: 893119565}
+  - component: {fileID: 893119569}
   m_Layer: 5
   m_Name: MoveUpKeyButton
   m_TagString: Untagged
@@ -7938,6 +8045,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 893119563}
   m_CullTransparentMesh: 1
+--- !u!114 &893119569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 893119563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f228cf0f45388f4f9f487efe3ef5dfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeybindButtonUI
+  actionName: Move Up
+  currentKey: 119
+  defaultKey: 119
+  rebindButton: {fileID: 893119566}
+  keyLabelText: {fileID: 121806113}
+  warningText: {fileID: 1814003670}
+  listeningText: ...
+  cancelKey: 27
+  warningDuration: 2.5
 --- !u!1 &897832042
 GameObject:
   m_ObjectHideFlags: 0
@@ -8186,6 +8314,7 @@ GameObject:
   - component: {fileID: 901709746}
   - component: {fileID: 901709745}
   - component: {fileID: 901709744}
+  - component: {fileID: 901709748}
   m_Layer: 5
   m_Name: MoveRightKeyButton
   m_TagString: Untagged
@@ -8317,6 +8446,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 901709742}
   m_CullTransparentMesh: 1
+--- !u!114 &901709748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901709742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f228cf0f45388f4f9f487efe3ef5dfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeybindButtonUI
+  actionName: Move Right
+  currentKey: 100
+  defaultKey: 100
+  rebindButton: {fileID: 901709745}
+  keyLabelText: {fileID: 1440376221}
+  warningText: {fileID: 1814003670}
+  listeningText: ...
+  cancelKey: 27
+  warningDuration: 2.5
 --- !u!1 &904688303
 GameObject:
   m_ObjectHideFlags: 0
@@ -9047,7 +9197,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1016185442}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.37999994}
+  m_AnchorMin: {x: 0, y: 0.38}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
@@ -9139,6 +9289,7 @@ GameObject:
   - component: {fileID: 991835910}
   - component: {fileID: 991835909}
   - component: {fileID: 991835908}
+  - component: {fileID: 991835912}
   m_Layer: 5
   m_Name: WindowModeDropdown
   m_TagString: Untagged
@@ -9247,6 +9398,9 @@ MonoBehaviour:
     - m_Text: Windowed
       m_Image: {fileID: 1699223466335146922, guid: 0d0a9b8a924ac724d8d0709412136dad, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: Borderless Windowed
+      m_Image: {fileID: 1699223466335146922, guid: 0d0a9b8a924ac724d8d0709412136dad, type: 3}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -9289,6 +9443,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 991835906}
   m_CullTransparentMesh: 1
+--- !u!114 &991835912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 991835906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1794a3216e8014fbf6693d6f75921d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WindowModeDropdownUI
+  windowModeDropdown: {fileID: 991835909}
+  resolutionDropdownUI: {fileID: 837209589}
 --- !u!1 &1006015132
 GameObject:
   m_ObjectHideFlags: 0
@@ -10877,7 +11045,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1171257666}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1437065681}
+        m_TargetAssemblyTypeName: SettingsJsonManager, Assembly-CSharp
+        m_MethodName: ResetActiveTabToDefault
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1171257666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11379,6 +11559,7 @@ GameObject:
   - component: {fileID: 1206675818}
   - component: {fileID: 1206675817}
   - component: {fileID: 1206675816}
+  - component: {fileID: 1206675820}
   m_Layer: 5
   m_Name: ToggleHudKeyButton
   m_TagString: Untagged
@@ -11510,6 +11691,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1206675814}
   m_CullTransparentMesh: 1
+--- !u!114 &1206675820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206675814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f228cf0f45388f4f9f487efe3ef5dfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeybindButtonUI
+  actionName: Toggle HUD
+  currentKey: 104
+  defaultKey: 104
+  rebindButton: {fileID: 1206675817}
+  keyLabelText: {fileID: 1736645012}
+  warningText: {fileID: 1814003670}
+  listeningText: ...
+  cancelKey: 27
+  warningDuration: 2.5
 --- !u!1 &1214768270
 GameObject:
   m_ObjectHideFlags: 0
@@ -13347,6 +13549,8 @@ GameObject:
   - component: {fileID: 1437065679}
   - component: {fileID: 1437065678}
   - component: {fileID: 1437065677}
+  - component: {fileID: 1437065681}
+  - component: {fileID: 1437065682}
   m_Layer: 5
   m_Name: SettingsCanvas
   m_TagString: Untagged
@@ -13438,6 +13642,53 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1437065681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437065676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7006d011660bed459ad6e762899b878, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsJsonManager
+  videoPanel: {fileID: 1667383208}
+  audioPanel: {fileID: 1187221987}
+  controlsPanel: {fileID: 518123799}
+  windowModeDropdown: {fileID: 991835909}
+  resolutionDropdown: {fileID: 837209586}
+  vignetteToggle: {fileID: 83343956}
+  vsyncToggle: {fileID: 733441251}
+  musicVolumeSlider: {fileID: 1321322487}
+  mainVolumeSlider: {fileID: 170356963}
+  sfxVolumeSlider: {fileID: 1695831746}
+  hostileVolumeSlider: {fileID: 1078519295}
+  moveUpKeybind: {fileID: 893119569}
+  moveLeftKeybind: {fileID: 834906617}
+  moveRightKeybind: {fileID: 901709748}
+  moveDownKeybind: {fileID: 1610652155}
+  abilityTriggerKeybind: {fileID: 1627485414}
+  activeItemsKeybind: {fileID: 1639439266}
+  itemShopKeybind: {fileID: 2146369417}
+  phoneMenuKeybind: {fileID: 780222201}
+  toggleFpsIndicatorKeybind: {fileID: 749819718}
+  toggleHudKeybind: {fileID: 1206675820}
+--- !u!114 &1437065682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437065676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fe59ad070a13b240812643b8a9545ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsBackController
+  settingsModal: {fileID: 404368371}
+  settingsJsonManager: {fileID: 0}
 --- !u!1 &1440376219
 GameObject:
   m_ObjectHideFlags: 0
@@ -15024,6 +15275,7 @@ GameObject:
   - component: {fileID: 1610652153}
   - component: {fileID: 1610652152}
   - component: {fileID: 1610652151}
+  - component: {fileID: 1610652155}
   m_Layer: 5
   m_Name: MoveDownKeyButton
   m_TagString: Untagged
@@ -15155,6 +15407,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1610652149}
   m_CullTransparentMesh: 1
+--- !u!114 &1610652155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1610652149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f228cf0f45388f4f9f487efe3ef5dfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeybindButtonUI
+  actionName: Move Down
+  currentKey: 115
+  defaultKey: 115
+  rebindButton: {fileID: 1610652152}
+  keyLabelText: {fileID: 1025992466}
+  warningText: {fileID: 1814003670}
+  listeningText: ...
+  cancelKey: 27
+  warningDuration: 2.5
 --- !u!1 &1618493048
 GameObject:
   m_ObjectHideFlags: 0
@@ -15244,6 +15517,7 @@ GameObject:
   - component: {fileID: 1627485412}
   - component: {fileID: 1627485411}
   - component: {fileID: 1627485410}
+  - component: {fileID: 1627485414}
   m_Layer: 5
   m_Name: AbilityTriggerKeyButton
   m_TagString: Untagged
@@ -15375,6 +15649,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1627485408}
   m_CullTransparentMesh: 1
+--- !u!114 &1627485414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627485408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f228cf0f45388f4f9f487efe3ef5dfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeybindButtonUI
+  actionName: Ability Trigger
+  currentKey: 32
+  defaultKey: 32
+  rebindButton: {fileID: 1627485411}
+  keyLabelText: {fileID: 569353472}
+  warningText: {fileID: 1814003670}
+  listeningText: ...
+  cancelKey: 27
+  warningDuration: 2.5
 --- !u!1 &1627811916
 GameObject:
   m_ObjectHideFlags: 0
@@ -15554,6 +15849,7 @@ GameObject:
   - component: {fileID: 1639439264}
   - component: {fileID: 1639439263}
   - component: {fileID: 1639439262}
+  - component: {fileID: 1639439266}
   m_Layer: 5
   m_Name: ActiveItemsKeyButton
   m_TagString: Untagged
@@ -15685,6 +15981,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1639439260}
   m_CullTransparentMesh: 1
+--- !u!114 &1639439266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639439260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f228cf0f45388f4f9f487efe3ef5dfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeybindButtonUI
+  actionName: Activate Items
+  currentKey: 101
+  defaultKey: 101
+  rebindButton: {fileID: 1639439263}
+  keyLabelText: {fileID: 28224148}
+  warningText: {fileID: 1814003670}
+  listeningText: ...
+  cancelKey: 27
+  warningDuration: 2.5
 --- !u!1 &1667383208
 GameObject:
   m_ObjectHideFlags: 0
@@ -16374,13 +16691,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 38.8
-  m_fontSizeBase: 25
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -17291,6 +17608,143 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1797066583}
+  m_CullTransparentMesh: 1
+--- !u!1 &1814003668
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1814003669}
+  - component: {fileID: 1814003671}
+  - component: {fileID: 1814003670}
+  m_Layer: 5
+  m_Name: DuplicateKeyWarningText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1814003669
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814003668}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 518123800}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 500, y: -45}
+  m_SizeDelta: {x: 400, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1814003670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814003668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: New Text
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 03252b533440ca147b657ad0265b008e, type: 2}
+  m_sharedMaterial: {fileID: -5489092273182935718, guid: 03252b533440ca147b657ad0265b008e, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4278190335
+  m_fontColor: {r: 1, g: 0, b: 0, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 25
+  m_fontSizeBase: 25
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: -121.15784, y: 0, z: -40.38623, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1814003671
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814003668}
   m_CullTransparentMesh: 1
 --- !u!1 &1838845843
 GameObject:
@@ -18739,6 +19193,7 @@ GameObject:
   - component: {fileID: 2146369415}
   - component: {fileID: 2146369414}
   - component: {fileID: 2146369413}
+  - component: {fileID: 2146369417}
   m_Layer: 5
   m_Name: ItemShopKeyButton
   m_TagString: Untagged
@@ -18870,6 +19325,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2146369411}
   m_CullTransparentMesh: 1
+--- !u!114 &2146369417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146369411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f228cf0f45388f4f9f487efe3ef5dfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeybindButtonUI
+  actionName: Item Shop Key
+  currentKey: 98
+  defaultKey: 98
+  rebindButton: {fileID: 2146369414}
+  keyLabelText: {fileID: 294832915}
+  warningText: {fileID: 1814003670}
+  listeningText: ...
+  cancelKey: 27
+  warningDuration: 2.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
