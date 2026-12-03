@@ -1,0 +1,22 @@
+{
+    "windowModeIndex": 2,
+    "resolutionWidth": 1920,
+    "resolutionHeight": 1200,
+    "vignetteOn": true,
+    "vsyncOn": true,
+    "fpsLimit": 60,
+    "musicVolume": 80.0,
+    "mainVolume": 80.0,
+    "sfxVolume": 80.0,
+    "hostileVolume": 80.0,
+    "moveUp": 119,
+    "moveLeft": 97,
+    "moveRight": 100,
+    "moveDown": 115,
+    "abilityTrigger": 32,
+    "activeItems": 101,
+    "itemShop": 98,
+    "phoneMenu": 9,
+    "toggleFpsIndicator": 284,
+    "toggleHud": 104
+}
