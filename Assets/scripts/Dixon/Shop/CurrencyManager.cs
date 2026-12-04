@@ -44,4 +44,11 @@ public class CurrencyManager : MonoBehaviour
         OnGoldChanged?.Invoke(CurrentGold);
         return true;
     }
+
+    public void DeductGoldAllowDebt(int amount)
+    {
+        if (amount <= 0) return;
+        CurrentGold -= amount;
+        OnGoldChanged?.Invoke(CurrentGold);
+    }
 }
