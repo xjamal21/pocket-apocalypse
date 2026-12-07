@@ -15,20 +15,6 @@ public class ResolutionDropdownUI : MonoBehaviour
             resolutionDropdown = GetComponent<TMP_Dropdown>();
     }
 
-    private void OnEnable()
-    {
-        PopulateResolutions();
-
-        if (resolutionDropdown != null)
-            resolutionDropdown.onValueChanged.AddListener(ApplyResolution);
-    }
-
-    private void OnDisable()
-    {
-        if (resolutionDropdown != null)
-            resolutionDropdown.onValueChanged.RemoveListener(ApplyResolution);
-    }
-
     public void PopulateResolutions()
     {
         if (resolutionDropdown == null)
