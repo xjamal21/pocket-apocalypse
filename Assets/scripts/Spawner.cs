@@ -1,63 +1,91 @@
 using System.Collections;
 using UnityEngine;
 
-public class Spawner : MonoBehaviour
+public class EnemySpawner2D : MonoBehaviour
 {
     [Header("Spawn Settings")]
-    [SerializeField] private GameObject[] prefabsToSpawn;               // Array of prefabs that can be spawned
-    [SerializeField] private float spawnInterval = 2f;                  // Time in seconds between spawns
-    [SerializeField] private Vector2 spawnRange = new Vector2(5f, 5f);  // Defines the area around the spawner where objects can appear
+    [SerializeField] private GameObject enemyPrefab;
+    [SerializeField] private float spawnInterval = 2f;
+    [SerializeField] private float spawnMargin = 1.5f; // Distance outside camera edge
 
-    [Header("Anti-Overlap Settings")]
-    [SerializeField] private float checkRadius = 1f; // Size of the empty space required
-    [SerializeField] private LayerMask enemyLayer;   // Layer assigned to your enemy prefabs
-    [SerializeField] private int maxAttempts = 10;   // Prevents infinite loops if area is full
+    [Header("Overlap Prevention")]
+    [SerializeField] private float checkRadius = 0.75f; // Should roughly match enemy collider size
+    [SerializeField] private int maxSpawnAttempts = 10; // Prevents infinite loops if area is full
+    [SerializeField] private LayerMask blockingLayers; // Select Enemy, Wall, or Obstacle layers
+
+    [Header("Camera Reference")]
+    [SerializeField] private Camera targetCamera;
+
+    private void Awake()
+    {
+        if (targetCamera == null)
+        {
+            targetCamera = Camera.main;
+        }
+    }
 
     private void Start()
     {
-        StartCoroutine(SpawnRoutine());
-    }
-
-    private IEnumerator SpawnRoutine()
-    {
-        while (true)
+        if (targetCamera != null && targetCamera.orthographic && enemyPrefab != null)
         {
-            yield return new WaitForSeconds(spawnInterval);
-            SpawnObject();
+            StartCoroutine(SpawnLoop());
         }
     }
 
-    private void SpawnObject()
+    private IEnumerator SpawnLoop()
     {
-        if (prefabsToSpawn.Length == 0) return;
+        WaitForSeconds wait = new WaitForSeconds(spawnInterval);
 
-        for (int i = 0; i < maxAttempts; i++)
+        while (true)
         {
-            // 1. Pick a random position
-            float randomX = Random.Range(-spawnRange.x, spawnRange.x);
-            float randomY = Random.Range(-spawnRange.y, spawnRange.y);
-            Vector2 spawnPosition = (Vector2)transform.position + new Vector2(randomX, randomY);
+            SpawnOutsideCamera();
+            yield return wait;
+        }
+    }
 
-            // 2. Check if any collider on the Enemy layer is inside the radius
-            Collider2D hit = Physics2D.OverlapCircle(spawnPosition, checkRadius, enemyLayer);
+    private void SpawnOutsideCamera()
+    {
+        for (int attempt = 0; attempt < maxSpawnAttempts; attempt++)
+        {
+            Vector2 candidatePos = GetRandomEdgePosition();
 
-            // 3. If hit is null, the spot is empty, spawn the enemy and exit the loop!
-            if (hit == null)
+            if (!IsPositionOverlapping(candidatePos))
             {
-                int randomIndex = Random.Range(0, prefabsToSpawn.Length);
-                Instantiate(prefabsToSpawn[randomIndex], spawnPosition, Quaternion.identity);
+                Instantiate(enemyPrefab, candidatePos, Quaternion.identity);
                 return;
             }
         }
-
-        // Optional: Logs a warning if all attempts were blocked
-        Debug.LogWarning("Could not find an empty spot to spawn an enemy.");
     }
 
-    // Draws the check radius in the Scene view to help visualize the spacing
-    private void OnDrawGizmosSelected()
+    private Vector2 GetRandomEdgePosition()
     {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, checkRadius);
+        float halfHeight = targetCamera.orthographicSize;
+        float halfWidth = halfHeight * targetCamera.aspect;
+        Vector3 camPos = targetCamera.transform.position;
+
+        float minX = camPos.x - halfWidth - spawnMargin;
+        float maxX = camPos.x + halfWidth + spawnMargin;
+        float minY = camPos.y - halfHeight - spawnMargin;
+        float maxY = camPos.y + halfHeight + spawnMargin;
+
+        int side = Random.Range(0, 4);
+
+        switch (side)
+        {
+            case 0: // Top
+                return new Vector2(Random.Range(minX, maxX), maxY);
+            case 1: // Bottom
+                return new Vector2(Random.Range(minX, maxX), minY);
+            case 2: // Left
+                return new Vector2(minX, Random.Range(minY, maxY));
+            default: // Right
+                return new Vector2(maxX, Random.Range(minY, maxY));
+        }
+    }
+
+    // Check if the position overlaps with any colliders in the blocking layers
+    private bool IsPositionOverlapping(Vector2 position)
+    {
+        return Physics2D.OverlapCircle(position, checkRadius, blockingLayers) != null;
     }
 }
