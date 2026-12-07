@@ -2,10 +2,13 @@ using UnityEngine;
 
 public class Bullet2D : MonoBehaviour
 {
+    [Header("Combat Settings")]
+    public int damage = 25; // Damage dealt to enemies
+
     [Header("Range Settings")]
     public float maxDistance = 15f; // Distance in Unity units before bullet disappears
 
-    private Vector2 spawnPosition; 
+    private Vector2 spawnPosition;
 
     void Start()
     {
@@ -29,10 +32,14 @@ public class Bullet2D : MonoBehaviour
         // Bullet ignores the player
         if (hitInfo.CompareTag("Player")) return;
 
-        // If it hits an Enemy, destroy the enemy!
+        // If it hits an Enemy, deal damage!
         if (hitInfo.CompareTag("Enemy"))
         {
-            Destroy(hitInfo.gameObject);
+            // Try to get the EnemyHealth component from the object we hit
+            if (hitInfo.TryGetComponent<EnemyHealth>(out EnemyHealth enemy))
+            {
+                enemy.TakeDamage(damage);
+            }
         }
 
         // Destroy the bullet on impact (whether it hit an enemy or a wall)

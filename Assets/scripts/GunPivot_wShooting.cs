@@ -60,11 +60,6 @@ public class GunPivot_Shooting : MonoBehaviour
         float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
 
         gunPivot.rotation = Quaternion.Euler(0f, 0f, angle);
-
-        if (gunSpriteRenderer != null)
-        {
-            gunSpriteRenderer.flipY = (angle > 90f || angle < -90f);
-        }
     }
 
     void Shoot()
