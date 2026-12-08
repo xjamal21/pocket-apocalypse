@@ -1,6 +1,9 @@
 using System.IO;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 public class SettingsJsonManager : MonoBehaviour
@@ -13,8 +16,21 @@ public class SettingsJsonManager : MonoBehaviour
     [Header("Video UI")]
     [SerializeField] private TMP_Dropdown windowModeDropdown;
     [SerializeField] private TMP_Dropdown resolutionDropdown;
+    [SerializeField] private ResolutionDropdownUI resolutionDropdownUI;
     [SerializeField] private Toggle vignetteToggle;
     [SerializeField] private Toggle vsyncToggle;
+    [SerializeField] private FpsLimitStepperUI fpsLimitStepper;
+
+    [Header("Vignette Target")]
+    [SerializeField] private Volume postProcessVolume;
+    [SerializeField] private float vignetteIntensityWhenOn = 0.35f;
+
+    [Header("Audio Mixer")]
+    [SerializeField] private AudioMixer audioMixer;
+    [SerializeField] private string mainVolumeParam = "MainVol";
+    [SerializeField] private string musicVolumeParam = "MusicVol";
+    [SerializeField] private string sfxVolumeParam = "SFXVol";
+    [SerializeField] private string hostileVolumeParam = "HostileVol";
 
     [Header("Audio UI (0 - 100)")]
     [SerializeField] private Slider musicVolumeSlider;
@@ -34,7 +50,14 @@ public class SettingsJsonManager : MonoBehaviour
     [SerializeField] private KeybindButtonUI toggleFpsIndicatorKeybind;
     [SerializeField] private KeybindButtonUI toggleHudKeybind;
 
-    private string SaveFilePath => Path.Combine(Application.dataPath, "Settings/settings.json");
+    private string SaveFilePath
+    {
+#if UNITY_EDITOR
+        get => Path.Combine(Application.dataPath, "Settings/settings.json");
+#else
+        get => Path.Combine(Application.persistentDataPath, "settings.json");
+#endif
+    }
 
     public GameSettingsData CurrentSettings { get; private set; } = new GameSettingsData();
 
@@ -55,6 +78,9 @@ public class SettingsJsonManager : MonoBehaviour
             CurrentSettings = new GameSettingsData();
             SaveToJson();
         }
+
+        if (resolutionDropdownUI != null)
+            resolutionDropdownUI.PopulateResolutions();
 
         ApplySettingsToSystemAndUI();
     }
@@ -83,7 +109,8 @@ public class SettingsJsonManager : MonoBehaviour
         if (vsyncToggle != null)
             CurrentSettings.vsyncOn = vsyncToggle.isOn;
 
-        CurrentSettings.fpsLimit = Application.targetFrameRate;
+        if (fpsLimitStepper != null)
+            CurrentSettings.fpsLimit = fpsLimitStepper.CurrentFps;
 
         if (musicVolumeSlider != null) CurrentSettings.musicVolume = musicVolumeSlider.value;
         if (mainVolumeSlider != null) CurrentSettings.mainVolume = mainVolumeSlider.value;
@@ -101,12 +128,29 @@ public class SettingsJsonManager : MonoBehaviour
         if (toggleFpsIndicatorKeybind != null) CurrentSettings.toggleFpsIndicator = toggleFpsIndicatorKeybind.CurrentKey;
         if (toggleHudKeybind != null) CurrentSettings.toggleHud = toggleHudKeybind.CurrentKey;
 
+        ApplyDisplayAndFrameSettings();
+        ApplyAudioVolumes(
+            CurrentSettings.mainVolume,
+            CurrentSettings.musicVolume,
+            CurrentSettings.sfxVolume,
+            CurrentSettings.hostileVolume);
+
         SaveToJson();
     }
 
     public void DiscardUnsavedChanges()
     {
         LoadFromJson();
+    }
+
+    public void PreviewAudioFromUI()
+    {
+        float mainVal = mainVolumeSlider != null ? mainVolumeSlider.value : CurrentSettings.mainVolume;
+        float musicVal = musicVolumeSlider != null ? musicVolumeSlider.value : CurrentSettings.musicVolume;
+        float sfxVal = sfxVolumeSlider != null ? sfxVolumeSlider.value : CurrentSettings.sfxVolume;
+        float hostileVal = hostileVolumeSlider != null ? hostileVolumeSlider.value : CurrentSettings.hostileVolume;
+
+        ApplyAudioVolumes(mainVal, musicVal, sfxVal, hostileVal);
     }
 
     public void ResetActiveTabToDefault()
@@ -171,8 +215,60 @@ public class SettingsJsonManager : MonoBehaviour
 
     private void SaveToJson()
     {
+        string directory = Path.GetDirectoryName(SaveFilePath);
+        if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
+            Directory.CreateDirectory(directory);
+
         string json = JsonUtility.ToJson(CurrentSettings, true);
         File.WriteAllText(SaveFilePath, json);
+    }
+
+    private void ApplyAudioVolumes(float mainVol, float musicVol, float sfxVol, float hostileVol)
+    {
+        SetMixerVolume(mainVolumeParam, mainVol);
+        SetMixerVolume(musicVolumeParam, musicVol);
+        SetMixerVolume(sfxVolumeParam, sfxVol);
+        SetMixerVolume(hostileVolumeParam, hostileVol);
+    }
+
+    private void SetMixerVolume(string paramName, float sliderValue0To100)
+    {
+        if (audioMixer == null || string.IsNullOrEmpty(paramName))
+            return;
+
+        float normalized = Mathf.Clamp01(sliderValue0To100 / 100f);
+        float decibels = normalized <= 0.0001f ? -80f : Mathf.Log10(normalized) * 20f;
+        audioMixer.SetFloat(paramName, decibels);
+    }
+
+    private void ApplyVignetteSetting(bool isOn)
+    {
+        if (postProcessVolume == null || postProcessVolume.profile == null)
+            return;
+
+        if (postProcessVolume.profile.TryGet(out Vignette vignette))
+        {
+            vignette.active = isOn;
+            vignette.intensity.Override(isOn ? vignetteIntensityWhenOn : 0f);
+        }
+    }
+
+    private void ApplyDisplayAndFrameSettings()
+    {
+        FullScreenMode mode = CurrentSettings.windowModeIndex switch
+        {
+            0 => FullScreenMode.ExclusiveFullScreen,
+            1 => FullScreenMode.FullScreenWindow,
+            2 => FullScreenMode.Windowed,
+            _ => FullScreenMode.FullScreenWindow
+        };
+
+        int width = CurrentSettings.resolutionWidth > 0 ? CurrentSettings.resolutionWidth : Screen.width;
+        int height = CurrentSettings.resolutionHeight > 0 ? CurrentSettings.resolutionHeight : Screen.height;
+
+        Screen.SetResolution(width, height, mode);
+        QualitySettings.vSyncCount = CurrentSettings.vsyncOn ? 1 : 0;
+        Application.targetFrameRate = CurrentSettings.fpsLimit;
     }
 
     private void ApplySettingsToSystemAndUI()
@@ -201,10 +297,13 @@ public class SettingsJsonManager : MonoBehaviour
         if (vsyncToggle != null)
             vsyncToggle.isOn = CurrentSettings.vsyncOn;
 
-        if (musicVolumeSlider != null) musicVolumeSlider.value = CurrentSettings.musicVolume;
-        if (mainVolumeSlider != null) mainVolumeSlider.value = CurrentSettings.mainVolume;
-        if (sfxVolumeSlider != null) sfxVolumeSlider.value = CurrentSettings.sfxVolume;
-        if (hostileVolumeSlider != null) hostileVolumeSlider.value = CurrentSettings.hostileVolume;
+        if (fpsLimitStepper != null)
+            fpsLimitStepper.SetFps(CurrentSettings.fpsLimit);
+
+        if (musicVolumeSlider != null) musicVolumeSlider.SetValueWithoutNotify(CurrentSettings.musicVolume);
+        if (mainVolumeSlider != null) mainVolumeSlider.SetValueWithoutNotify(CurrentSettings.mainVolume);
+        if (sfxVolumeSlider != null) sfxVolumeSlider.SetValueWithoutNotify(CurrentSettings.sfxVolume);
+        if (hostileVolumeSlider != null) hostileVolumeSlider.SetValueWithoutNotify(CurrentSettings.hostileVolume);
 
         if (moveUpKeybind != null) moveUpKeybind.SetKey(CurrentSettings.moveUp, notify: false);
         if (moveLeftKeybind != null) moveLeftKeybind.SetKey(CurrentSettings.moveLeft, notify: false);
@@ -217,16 +316,11 @@ public class SettingsJsonManager : MonoBehaviour
         if (toggleFpsIndicatorKeybind != null) toggleFpsIndicatorKeybind.SetKey(CurrentSettings.toggleFpsIndicator, notify: false);
         if (toggleHudKeybind != null) toggleHudKeybind.SetKey(CurrentSettings.toggleHud, notify: false);
 
-        FullScreenMode mode = CurrentSettings.windowModeIndex switch
-        {
-            0 => FullScreenMode.ExclusiveFullScreen,
-            1 => FullScreenMode.FullScreenWindow,
-            2 => FullScreenMode.Windowed,
-            _ => FullScreenMode.FullScreenWindow
-        };
-
-        Screen.SetResolution(CurrentSettings.resolutionWidth, CurrentSettings.resolutionHeight, mode);
-        QualitySettings.vSyncCount = CurrentSettings.vsyncOn ? 1 : 0;
-        Application.targetFrameRate = CurrentSettings.fpsLimit;
+        ApplyDisplayAndFrameSettings();
+        ApplyAudioVolumes(
+            CurrentSettings.mainVolume,
+            CurrentSettings.musicVolume,
+            CurrentSettings.sfxVolume,
+            CurrentSettings.hostileVolume);
     }
 }

@@ -12,20 +12,6 @@ public class WindowModeDropdownUI : MonoBehaviour
             windowModeDropdown = GetComponent<TMP_Dropdown>();
     }
 
-    private void OnEnable()
-    {
-        SyncDropdownToCurrentMode();
-
-        if (windowModeDropdown != null)
-            windowModeDropdown.onValueChanged.AddListener(OnWindowModeChanged);
-    }
-
-    private void OnDisable()
-    {
-        if (windowModeDropdown != null)
-            windowModeDropdown.onValueChanged.RemoveListener(OnWindowModeChanged);
-    }
-
     public FullScreenMode GetSelectedFullScreenMode()
     {
         int index = windowModeDropdown != null ? windowModeDropdown.value : 0;
