@@ -1,7 +1,7 @@
 {
     "windowModeIndex": 0,
-    "resolutionWidth": 800,
-    "resolutionHeight": 600,
+    "resolutionWidth": 1024,
+    "resolutionHeight": 768,
     "vignetteOn": false,
     "vsyncOn": true,
     "fpsLimit": -1,
