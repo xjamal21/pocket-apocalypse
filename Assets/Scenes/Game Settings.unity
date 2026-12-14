@@ -1292,6 +1292,7 @@ GameObject:
   - component: {fileID: 145046830}
   - component: {fileID: 145046834}
   - component: {fileID: 145046833}
+  - component: {fileID: 145046835}
   m_Layer: 5
   m_Name: AudioTabButton
   m_TagString: Untagged
@@ -1450,6 +1451,22 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &145046835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 145046828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8374721128af24ab798e5810ee50d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
+  hoverScale: 1.08
+  pressedScale: 0.9
+  punchScale: 1.16
+  snappiness: 18
 --- !u!1 &145867305
 GameObject:
   m_ObjectHideFlags: 0
@@ -5178,6 +5195,7 @@ GameObject:
   - component: {fileID: 647437735}
   - component: {fileID: 647437734}
   - component: {fileID: 647437737}
+  - component: {fileID: 647437738}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -5321,6 +5339,22 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &647437738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647437732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8374721128af24ab798e5810ee50d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
+  hoverScale: 1.08
+  pressedScale: 0.9
+  punchScale: 1.16
+  snappiness: 18
 --- !u!1 &655525157
 GameObject:
   m_ObjectHideFlags: 0
@@ -6490,6 +6524,7 @@ GameObject:
   - component: {fileID: 703382871}
   - component: {fileID: 703382870}
   - component: {fileID: 703382873}
+  - component: {fileID: 703382874}
   m_Layer: 5
   m_Name: ApplyButton
   m_TagString: Untagged
@@ -6633,6 +6668,22 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &703382874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 703382868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8374721128af24ab798e5810ee50d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
+  hoverScale: 1.08
+  pressedScale: 0.9
+  punchScale: 1.16
+  snappiness: 18
 --- !u!1 &716250354
 GameObject:
   m_ObjectHideFlags: 0
@@ -7803,6 +7854,7 @@ GameObject:
   - component: {fileID: 887736143}
   - component: {fileID: 887736147}
   - component: {fileID: 887736146}
+  - component: {fileID: 887736148}
   m_Layer: 5
   m_Name: ControlsTabButton
   m_TagString: Untagged
@@ -7961,6 +8013,22 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &887736148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 887736141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8374721128af24ab798e5810ee50d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
+  hoverScale: 1.08
+  pressedScale: 0.9
+  punchScale: 1.16
+  snappiness: 18
 --- !u!1 &893119563
 GameObject:
   m_ObjectHideFlags: 0
@@ -11373,6 +11441,7 @@ GameObject:
   - component: {fileID: 1171257666}
   - component: {fileID: 1171257665}
   - component: {fileID: 1171257668}
+  - component: {fileID: 1171257669}
   m_Layer: 5
   m_Name: ResetDefaultsButton
   m_TagString: Untagged
@@ -11516,6 +11585,22 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &1171257669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1171257663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8374721128af24ab798e5810ee50d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
+  hoverScale: 1.08
+  pressedScale: 0.9
+  punchScale: 1.16
+  snappiness: 18
 --- !u!1 &1174439269
 GameObject:
   m_ObjectHideFlags: 0
@@ -13508,6 +13593,7 @@ GameObject:
   - component: {fileID: 1383335011}
   - component: {fileID: 1383335014}
   - component: {fileID: 1383335015}
+  - component: {fileID: 1383335016}
   m_Layer: 5
   m_Name: VideoTabButton
   m_TagString: Untagged
@@ -13666,6 +13752,22 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &1383335016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383335009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8374721128af24ab798e5810ee50d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
+  hoverScale: 1.08
+  pressedScale: 0.9
+  punchScale: 1.16
+  snappiness: 18
 --- !u!1 &1396361726
 GameObject:
   m_ObjectHideFlags: 0

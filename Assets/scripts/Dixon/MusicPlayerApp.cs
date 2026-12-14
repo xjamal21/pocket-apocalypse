@@ -100,11 +100,17 @@ public class MusicPlayerApp : MonoBehaviour
 
     public void ImportMusicFiles()
     {
-        string path = UnityEditor.EditorUtility.OpenFilePanelWithFilters(
+        string path = null;
+
+#if UNITY_EDITOR
+        path = UnityEditor.EditorUtility.OpenFilePanelWithFilters(
             "Import Music Track",
             "",
             new string[] { "Audio Files", "mp3,wav,ogg" }
         );
+#else
+    Debug.LogWarning("ImportMusicFiles: File dialog is only available in the Unity Editor.", this);
+#endif
 
         if (!string.IsNullOrEmpty(path))
         {
