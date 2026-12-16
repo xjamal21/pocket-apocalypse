@@ -27,14 +27,17 @@ public class MusicPlayerApp : MonoBehaviour
     public Button playPauseButton;
     public Button nextButton;
     public Button previousButton;
+    public Button openFolderButton;
     public Image playPauseButtonImage;
     public Sprite playIconSprite;
     public Sprite pauseIconSprite;
 
     private List<Track> activePlaylist = new List<Track>();
     private List<Outline> rowOutlines = new List<Outline>();
+    private HashSet<string> loadedFilePaths = new HashSet<string>();
     private int currentTrackIndex = -1;
     private string importedFolderPath;
+    private bool waitingForFolderImport = false;
 
     private void Awake()
     {
@@ -65,6 +68,12 @@ public class MusicPlayerApp : MonoBehaviour
             previousButton.onClick.AddListener(PreviousTrack);
         }
 
+        if (openFolderButton != null)
+        {
+            openFolderButton.onClick.RemoveAllListeners();
+            openFolderButton.onClick.AddListener(OpenMusicFolder);
+        }
+
         activePlaylist = new List<Track>(builtInPlaylist);
         RebuildTrackListUI();
 
@@ -73,60 +82,59 @@ public class MusicPlayerApp : MonoBehaviour
             LoadTrack(0, false);
         }
 
-        LoadSavedImportedTracks();
+        ScanForNewImportedTracks(false);
     }
 
-    private void LoadSavedImportedTracks()
+    // Hook this up to your existing Import / Open Folder button
+    public void OpenMusicFolder()
+    {
+        if (!Directory.Exists(importedFolderPath))
+        {
+            Directory.CreateDirectory(importedFolderPath);
+        }
+
+        waitingForFolderImport = true;
+        Application.OpenURL("file:///" + importedFolderPath.Replace("\\", "/"));
+    }
+
+    // Automatically runs when the player clicks back into the game from File Explorer
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        if (hasFocus && waitingForFolderImport)
+        {
+            waitingForFolderImport = false;
+            ScanForNewImportedTracks(true);
+        }
+    }
+
+    private void ScanForNewImportedTracks(bool autoPlayNewest)
     {
         if (!Directory.Exists(importedFolderPath)) return;
 
         string[] savedFiles = Directory.GetFiles(importedFolderPath);
-        List<string> validAudioFiles = new List<string>();
+        List<string> newAudioFiles = new List<string>();
 
         foreach (string file in savedFiles)
         {
             string ext = Path.GetExtension(file).ToLower();
-            if (ext == ".mp3" || ext == ".wav" || ext == ".ogg")
+            if ((ext == ".mp3" || ext == ".wav" || ext == ".ogg") && !loadedFilePaths.Contains(file))
             {
-                validAudioFiles.Add(file);
+                loadedFilePaths.Add(file);
+                newAudioFiles.Add(file);
             }
         }
 
-        if (validAudioFiles.Count > 0)
+        if (newAudioFiles.Count > 0)
         {
-            StartCoroutine(LoadAudioFilesCoroutine(validAudioFiles.ToArray(), false));
-        }
-    }
-
-    public void ImportMusicFiles()
-    {
-        string path = null;
-
-#if UNITY_EDITOR
-        path = UnityEditor.EditorUtility.OpenFilePanelWithFilters(
-            "Import Music Track",
-            "",
-            new string[] { "Audio Files", "mp3,wav,ogg" }
-        );
-#else
-    Debug.LogWarning("ImportMusicFiles: File dialog is only available in the Unity Editor.", this);
-#endif
-
-        if (!string.IsNullOrEmpty(path))
-        {
-            string fileName = Path.GetFileName(path);
-            string destPath = Path.Combine(importedFolderPath, fileName);
-
-            File.Copy(path, destPath, true);
-
-            StartCoroutine(LoadAudioFilesCoroutine(new string[] { destPath }, true));
+            StartCoroutine(LoadAudioFilesCoroutine(newAudioFiles.ToArray(), autoPlayNewest));
         }
     }
 
     private IEnumerator LoadAudioFilesCoroutine(string[] filePaths, bool autoPlayLast)
     {
-        foreach (string filePath in filePaths)
+        for (int i = 0; i < filePaths.Length; i++)
         {
+            string filePath = filePaths[i];
             string ext = Path.GetExtension(filePath).ToLower();
             AudioType audioType = AudioType.UNKNOWN;
 
@@ -157,7 +165,12 @@ public class MusicPlayerApp : MonoBehaviour
 
                         RebuildTrackListUI();
 
-                        if (autoPlayLast)
+                        bool isLastFile = (i == filePaths.Length - 1);
+                        if (currentTrackIndex == -1)
+                        {
+                            LoadTrack(0, false);
+                        }
+                        else if (autoPlayLast && isLastFile)
                         {
                             LoadTrack(activePlaylist.Count - 1, true);
                         }
@@ -165,6 +178,7 @@ public class MusicPlayerApp : MonoBehaviour
                 }
                 else
                 {
+                    loadedFilePaths.Remove(filePath);
                     Debug.LogError("Failed to load audio: " + uwr.error);
                 }
             }
