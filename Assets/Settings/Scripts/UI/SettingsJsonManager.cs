@@ -4,10 +4,13 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SettingsJsonManager : MonoBehaviour
 {
+    public static SettingsJsonManager Instance { get; private set; }
+
     [Header("Active Tab Panels")]
     [SerializeField] private GameObject videoPanel;
     [SerializeField] private GameObject audioPanel;
@@ -63,7 +66,42 @@ public class SettingsJsonManager : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
         LoadFromJson();
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (postProcessVolume == null)
+        {
+            postProcessVolume = FindAnyObjectByType<Volume>();
+        }
+
+        ApplyDisplayAndFrameSettings();
+        ApplyAudioVolumes(
+            CurrentSettings.mainVolume,
+            CurrentSettings.musicVolume,
+            CurrentSettings.sfxVolume,
+            CurrentSettings.hostileVolume);
+        ApplyVignetteSetting(CurrentSettings.vignetteOn);
     }
 
     public void LoadFromJson()
@@ -134,6 +172,7 @@ public class SettingsJsonManager : MonoBehaviour
             CurrentSettings.musicVolume,
             CurrentSettings.sfxVolume,
             CurrentSettings.hostileVolume);
+        ApplyVignetteSetting(CurrentSettings.vignetteOn);
 
         SaveToJson();
     }
@@ -266,7 +305,11 @@ public class SettingsJsonManager : MonoBehaviour
         int width = CurrentSettings.resolutionWidth > 0 ? CurrentSettings.resolutionWidth : Screen.width;
         int height = CurrentSettings.resolutionHeight > 0 ? CurrentSettings.resolutionHeight : Screen.height;
 
-        Screen.SetResolution(width, height, mode);
+        if (Screen.width != width || Screen.height != height || Screen.fullScreenMode != mode)
+        {
+            Screen.SetResolution(width, height, mode);
+        }
+
         QualitySettings.vSyncCount = CurrentSettings.vsyncOn ? 1 : 0;
         Application.targetFrameRate = CurrentSettings.fpsLimit;
     }
@@ -322,5 +365,6 @@ public class SettingsJsonManager : MonoBehaviour
             CurrentSettings.musicVolume,
             CurrentSettings.sfxVolume,
             CurrentSettings.hostileVolume);
+        ApplyVignetteSetting(CurrentSettings.vignetteOn);
     }
 }
