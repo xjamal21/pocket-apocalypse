@@ -19,7 +19,7 @@ public class EnemyHealth : MonoBehaviour
     {
         if (healthSlider != null)
         {
-            healthSlider.transform.rotation = Quaternion.identity;
+            healthSlider.transform.rotation = Quaternion.identity; // Keep the health bar upright
             healthSlider.transform.position = transform.position + barOffset;
         }
     }
