@@ -1,8 +1,8 @@
 {
-    "windowModeIndex": 2,
-    "resolutionWidth": 1920,
-    "resolutionHeight": 1200,
-    "vignetteOn": true,
+    "windowModeIndex": 0,
+    "resolutionWidth": 1024,
+    "resolutionHeight": 768,
+    "vignetteOn": false,
     "vsyncOn": true,
     "fpsLimit": -1,
     "musicVolume": 80.0,
