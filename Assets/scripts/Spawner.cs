@@ -6,7 +6,7 @@ public class EnemySpawner2D : MonoBehaviour
     [Header("Spawn Settings")]
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private float spawnInterval = 2f;
-    [SerializeField] private float spawnMargin = 1.5f; // Distance outside camera edge
+    [SerializeField] private float spawnMargin = 1.5f; // Distance outside camera edge (in world units)
 
     [Header("Overlap Prevention")]
     [SerializeField] private float checkRadius = 0.75f; // Should roughly match enemy collider size
