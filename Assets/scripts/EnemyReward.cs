@@ -17,7 +17,7 @@ public class EnemyReward : MonoBehaviour
     [SerializeField] private int baseGold = 10;
     [SerializeField] private float goldPerLevelMultiplier = 0.25f; // +25% gold per level
 
-    // Call this method inside your enemy's Die() function
+    // Call this method inside enemy's Die() function
     public void GrantGoldReward()
     {
         int finalGold = CalculateGold();
@@ -26,7 +26,14 @@ public class EnemyReward : MonoBehaviour
         {
             CurrencyManager.Instance.AddGold(finalGold);
         }
+
+        // Added this block to record the kill and calculated gold for the death screen
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.AddKill(finalGold);
+        }
     }
+
 
     private int CalculateGold()
     {
