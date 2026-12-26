@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 855a89499a4874641a783e513934db98, type: 3}
-  m_Name: Upgrades 1
+  m_Name: Extra Dash
   m_EditorClassIdentifier: Assembly-CSharp::BiteDashUpgrade
-  upgradeName: 
-  shortEffectText: 
-  icon: {fileID: 0}
-  levelPrices: 
+  upgradeName: Extra Dash
+  shortEffectText: '+1 Dash Charge '
+  icon: {fileID: 5391136340042718656, guid: dc51e491edc20fc4ca6519aa4796e658, type: 3}
+  levelPrices: 96000000c80000005e010000i
