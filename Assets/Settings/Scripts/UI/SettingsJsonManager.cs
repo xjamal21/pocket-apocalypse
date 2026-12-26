@@ -11,11 +11,6 @@ public class SettingsJsonManager : MonoBehaviour
 {
     public static SettingsJsonManager Instance { get; private set; }
 
-    [Header("Scene Visibility Guard")]
-    [SerializeField] private string settingsSceneName = "Game Settings";
-    [SerializeField] private GameObject dimOverlay;
-    [SerializeField] private GraphicRaycaster graphicRaycaster;
-
     [Header("Active Tab Panels")]
     [SerializeField] private GameObject videoPanel;
     [SerializeField] private GameObject audioPanel;
@@ -95,28 +90,9 @@ public class SettingsJsonManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        bool isSettingsScene = scene.name == settingsSceneName;
-
-        if (dimOverlay != null)
-            dimOverlay.SetActive(isSettingsScene);
-
-        if (graphicRaycaster != null)
-            graphicRaycaster.enabled = isSettingsScene;
-
         if (postProcessVolume == null)
         {
-            Volume[] volumes = FindObjectsByType<Volume>();
-            foreach (Volume vol in volumes)
-            {
-                if (vol.isGlobal)
-                {
-                    postProcessVolume = vol;
-                    break;
-                }
-            }
-
-            if (postProcessVolume == null && volumes.Length > 0)
-                postProcessVolume = volumes[0];
+            postProcessVolume = FindAnyObjectByType<Volume>();
         }
 
         ApplyDisplayAndFrameSettings();
