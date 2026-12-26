@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 855a89499a4874641a783e513934db98, type: 3}
+  m_Name: Field Magnet
+  m_EditorClassIdentifier: Assembly-CSharp::BiteDashUpgrade
+  upgradeName: Field Magnet
+  shortEffectText: Pulls all coins on map
+  icon: {fileID: 4425898348040971053, guid: dc51e491edc20fc4ca6519aa4796e658, type: 3}
+  levelPrices: fa000000i

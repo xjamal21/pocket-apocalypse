@@ -1,0 +1,516 @@
+fileFormatVersion: 2
+guid: dc51e491edc20fc4ca6519aa4796e658
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4425898348040971053
+    second: upgradeicons_0
+  - first:
+      213: 5391136340042718656
+    second: upgradeicons_1
+  - first:
+      213: -4963294347516466328
+    second: upgradeicons_2
+  - first:
+      213: 1131708470803793227
+    second: upgradeicons_3
+  - first:
+      213: 6616201636383791608
+    second: upgradeicons_4
+  - first:
+      213: -5922111047492212215
+    second: upgradeicons_5
+  - first:
+      213: 7164851556881532522
+    second: upgradeicons_6
+  - first:
+      213: 3601307343003213069
+    second: upgradeicons_7
+  - first:
+      213: 3277979099324480673
+    second: upgradeicons_8
+  - first:
+      213: -4012299734890809055
+    second: upgradeicons_9
+  - first:
+      213: -1059651860131862154
+    second: upgradeicons_10
+  - first:
+      213: 3575662440835300984
+    second: upgradeicons_11
+  - first:
+      213: 7910895111088626148
+    second: upgradeicons_12
+  - first:
+      213: -2674399563828886529
+    second: upgradeicons_13
+  - first:
+      213: 3174904977032349121
+    second: upgradeicons_14
+  - first:
+      213: 5031459581501388560
+    second: upgradeicons_15
+  - first:
+      213: -5490101514308315966
+    second: upgradeicons_16
+  - first:
+      213: -7954292967131003125
+    second: upgradeicons_17
+  - first:
+      213: 7046646944472772189
+    second: upgradeicons_18
+  - first:
+      213: 847513628260122902
+    second: upgradeicons_19
+  - first:
+      213: 1297071839389011193
+    second: upgradeicons_20
+  - first:
+      213: 4501733891985799858
+    second: upgradeicons_21
+  - first:
+      213: -5751722244426501078
+    second: upgradeicons_22
+  - first:
+      213: 3938686301912964184
+    second: upgradeicons_23
+  - first:
+      213: -6375211964489768885
+    second: upgradeicons_24
+  - first:
+      213: -1511335196563876169
+    second: upgradeicons_25
+  - first:
+      213: 4359706902534808414
+    second: upgradeicons_26
+  - first:
+      213: 2687386744314624620
+    second: upgradeicons_27
+  - first:
+      213: -256348233781553912
+    second: upgradeicons_28
+  - first:
+      213: 7792941989582257646
+    second: upgradeicons_29
+  - first:
+      213: -7781822886420629866
+    second: upgradeicons_30
+  - first:
+      213: 4416838956770137171
+    second: upgradeicons_31
+  - first:
+      213: -2871441582294568378
+    second: upgradeicons_32
+  - first:
+      213: -2304850815396350070
+    second: upgradeicons_33
+  - first:
+      213: 4705765571925170148
+    second: upgradeicons_34
+  - first:
+      213: -2652402730762925956
+    second: upgradeicons_35
+  - first:
+      213: 6108947025564543906
+    second: upgradeicons_36
+  - first:
+      213: 8710117171416358225
+    second: upgradeicons_37
+  - first:
+      213: -3699582416987388410
+    second: upgradeicons_38
+  - first:
+      213: 6281826828648148745
+    second: upgradeicons_39
+  - first:
+      213: 3568261816353650118
+    second: upgradeicons_40
+  - first:
+      213: -5803737249750895561
+    second: upgradeicons_41
+  - first:
+      213: -7075220165605606105
+    second: upgradeicons_42
+  - first:
+      213: 861081766128775292
+    second: upgradeicons_43
+  - first:
+      213: 6565367112206255146
+    second: upgradeicons_44
+  - first:
+      213: -364982172249187977
+    second: upgradeicons_45
+  - first:
+      213: 3653246716662131940
+    second: upgradeicons_46
+  - first:
+      213: -1656873994098884610
+    second: upgradeicons_47
+  - first:
+      213: 3310640958409891673
+    second: upgradeicons_48
+  - first:
+      213: -7937753921879584497
+    second: upgradeicons_49
+  - first:
+      213: -5100662725297410331
+    second: upgradeicons_50
+  - first:
+      213: -197734934051714146
+    second: upgradeicons_51
+  - first:
+      213: -6119353043520233617
+    second: upgradeicons_52
+  - first:
+      213: 1209377949778997302
+    second: upgradeicons_53
+  - first:
+      213: 5802178923388767197
+    second: upgradeicons_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: upgradeicons_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2368fe1913fb6d30800000000000000
+      internalID: 4425898348040971053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: upgradeicons_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd12f310f921da40800000000000000
+      internalID: 5391136340042718656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: upgradeicons_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ba39c6616de1bb0800000000000000
+      internalID: -4963294347516466328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: upgradeicons_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b458f8fabd2a4bf00800000000000000
+      internalID: 1131708470803793227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: upgradeicons_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f9930b855871db50800000000000000
+      internalID: 6616201636383791608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: upgradeicons_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a6fc5016f60dda0800000000000000
+      internalID: -5922111047492212215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: upgradeicons_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66045ca78aae6360800000000000000
+      internalID: 7164851556881532522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: upgradeicons_7
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0d56baa2f96af130800000000000000
+      internalID: 3601307343003213069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: upgradeicons_8
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1acf3649f98bd7d20800000000000000
+      internalID: 3277979099324480673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: upgradeicons_9
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 129707136a27158c0800000000000000
+      internalID: -4012299734890809055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4ce080e90f6194447934c4e4cf104336
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      upgradeicons_0: 4425898348040971053
+      upgradeicons_1: 5391136340042718656
+      upgradeicons_2: -4963294347516466328
+      upgradeicons_3: 1131708470803793227
+      upgradeicons_4: 6616201636383791608
+      upgradeicons_5: -5922111047492212215
+      upgradeicons_6: 7164851556881532522
+      upgradeicons_7: 3601307343003213069
+      upgradeicons_8: 3277979099324480673
+      upgradeicons_9: -4012299734890809055
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
