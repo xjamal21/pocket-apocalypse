@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Game Settings.unity
     guid: b793e406e1e1ccc4cbdb1a91d708afad
   - enabled: 1
-    path: Assets/Scenes/TestingArena.unity
-    guid: 2f3e61d989d711c4db8f86a33c6ec875
+    path: Assets/Scenes/GameContent.unity
+    guid: f1785522b992a75468e85374ac558826
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

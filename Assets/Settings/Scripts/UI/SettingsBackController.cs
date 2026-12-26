@@ -1,19 +1,20 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SettingsBackController : MonoBehaviour
 {
-    [SerializeField] private GameObject settingsModal;
-    [SerializeField] private SettingsJsonManager settingsJsonManager;
-
-    private void Awake()
-    {
-        if (settingsJsonManager == null)
-            settingsJsonManager = GetComponentInParent<SettingsJsonManager>();
-    }
+    [Header("Main Menu Scene (Must Be in Build Settings)")]
+    [SerializeField] private string mainMenuSceneName = "Main Menu";
 
     public void OnBackClicked()
     {
-        if (settingsModal != null)
-            settingsModal.SetActive(false);
+        if (string.IsNullOrWhiteSpace(mainMenuSceneName))
+        {
+            Debug.LogWarning("SettingsBackController: Main Menu scene name is not set.", this);
+            return;
+        }
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 }
