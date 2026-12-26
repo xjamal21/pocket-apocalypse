@@ -32,6 +32,7 @@ public class Health : MonoBehaviour
         }
     }
 
+    public GameManager gameManager; // Reference to the GameManager script
     public void TakeDamage(float damage)
     {
         if (invincibilityTimer > 0f) return;
@@ -46,7 +47,7 @@ public class Health : MonoBehaviour
 
         if (currentHealth <= 0f)
         {
-            Destroy(gameObject);
+            gameManager.TriggerDeathScreen(); // Call the death screen method from GameManager
         }
     }
 }
