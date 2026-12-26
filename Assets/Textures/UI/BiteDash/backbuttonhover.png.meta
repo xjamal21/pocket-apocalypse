@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6dadc3be977b294428309b1c9d69b47f
+guid: 93974bcff41145549b06fa097907ac28
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6081878063186342884
-    second: testingarena_0
+      213: 9142081265935865500
+    second: backbuttonhover_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: testingarena_0
+      name: backbuttonhover_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 640
-        height: 360
+        x: 9
+        y: 2
+        width: 44
+        height: 29
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4e3767310eb276450800000000000000
-      internalID: 6081878063186342884
+      spriteID: c965cdb79723fde70800000000000000
+      internalID: 9142081265935865500
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      testingarena_0: 6081878063186342884
+      backbuttonhover_0: 9142081265935865500
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,5 +1,5 @@
 using UnityEngine;
-using TMPro; // Required for TextMeshPro
+using TMPro;
 
 public class CurrencyUI : MonoBehaviour
 {
@@ -9,17 +9,17 @@ public class CurrencyUI : MonoBehaviour
     {
         if (CurrencyManager.Instance != null)
         {
-            // 1. Set initial gold value when the game starts
             UpdateGoldText(CurrencyManager.Instance.CurrentGold);
-
-            // 2. Subscribe to future gold changes
             CurrencyManager.Instance.OnGoldChanged += UpdateGoldText;
+        }
+        else
+        {
+            Debug.LogError("CurrencyManager.Instance is NULL! Make sure CurrencyManager is in the scene and sets Instance in Awake().");
         }
     }
 
     private void OnDestroy()
     {
-        // Always unsubscribe when destroyed to prevent memory leaks
         if (CurrencyManager.Instance != null)
         {
             CurrencyManager.Instance.OnGoldChanged -= UpdateGoldText;
@@ -28,6 +28,9 @@ public class CurrencyUI : MonoBehaviour
 
     private void UpdateGoldText(int newAmount)
     {
-        goldText.text = $"Gold: {newAmount}";
+        if (goldText != null)
+        {
+            goldText.text = $"Gold: {newAmount}";
+        }
     }
 }
