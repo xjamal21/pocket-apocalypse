@@ -58,11 +58,15 @@ public class EnemyHealth : MonoBehaviour
 
     private void Die()
     {
-        isDead = true;
-
-        if (enemyReward != null)
+        // Trigger EnemyReward on the same GameObject (handles CurrencyManager + GameManager stats)
+        if (TryGetComponent(out EnemyReward reward))
         {
-            enemyReward.GrantGoldReward();
+            reward.GrantGoldReward();
+        }
+        else if (GameManager.Instance != null)
+        {
+            // Fallback: still count the kill even if this enemy has no EnemyReward component
+            GameManager.Instance.AddKill(0);
         }
 
         Destroy(gameObject);
