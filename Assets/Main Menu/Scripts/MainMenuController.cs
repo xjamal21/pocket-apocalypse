@@ -7,6 +7,10 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private string gameplaySceneName = "Gameplay";
     [SerializeField] private string trainingArenaSceneName = ""; // Leave blank to use placeholder log/hook until ready
     [SerializeField] private string settingsSceneName = "Game Settings";
+    [SerializeField] private string creditsSceneName = "Credits";
+
+    [Header("Optional Links")]
+    [SerializeField] private string feedbackUrl = "";
 
     [Header("Optional In-Scene Settings Modal (If Not Using a Separate Scene)")]
     [SerializeField] private GameObject settingsModal;
@@ -52,6 +56,29 @@ public class MainMenuController : MonoBehaviour
         {
             Debug.LogWarning("MainMenuController: Assign either a settingsModal or settingsSceneName.", this);
         }
+    }
+
+    public void OnCreditsClicked()
+    {
+        if (string.IsNullOrWhiteSpace(creditsSceneName))
+        {
+            Debug.LogWarning("MainMenuController: Credits scene name is not set.", this);
+            return;
+        }
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(creditsSceneName);
+    }
+
+    public void OnFeedbackClicked()
+    {
+        if (string.IsNullOrWhiteSpace(feedbackUrl))
+        {
+            Debug.LogWarning("MainMenuController: Feedback URL is not set.", this);
+            return;
+        }
+
+        Application.OpenURL(feedbackUrl);
     }
 
     public void OnExitClicked()

@@ -14122,7 +14122,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1437065676}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
   m_Name: 
@@ -14211,6 +14211,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7006d011660bed459ad6e762899b878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsJsonManager
+  settingsSceneName: Game Settings
+  dimOverlay: {fileID: 387210548}
+  graphicRaycaster: {fileID: 1437065677}
   videoPanel: {fileID: 1667383208}
   audioPanel: {fileID: 1187221987}
   controlsPanel: {fileID: 518123799}
@@ -14253,8 +14256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fe59ad070a13b240812643b8a9545ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsBackController
-  settingsModal: {fileID: 404368371}
-  settingsJsonManager: {fileID: 1437065681}
+  mainMenuSceneName: Main Menu
 --- !u!1 &1440376219
 GameObject:
   m_ObjectHideFlags: 0
