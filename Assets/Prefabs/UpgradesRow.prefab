@@ -360,6 +360,7 @@ GameObject:
   - component: {fileID: 6864537492193472901}
   - component: {fileID: 6768529761503547334}
   - component: {fileID: 3816480804999402704}
+  - component: {fileID: 7985869983147377868}
   m_Layer: 5
   m_Name: Price
   m_TagString: Untagged
@@ -486,6 +487,22 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7985869983147377868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3231361365492242671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8374721128af24ab798e5810ee50d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
+  hoverScale: 1.04
+  pressedScale: 0.9
+  punchScale: 1.12
+  snappiness: 18
 --- !u!1 &3432104296842778829
 GameObject:
   m_ObjectHideFlags: 0
@@ -498,6 +515,7 @@ GameObject:
   - component: {fileID: 8839244289150108657}
   - component: {fileID: 4585198371879606270}
   - component: {fileID: 5386350475580867338}
+  - component: {fileID: -3662435341558149285}
   m_Layer: 5
   m_Name: UpgradesRow
   m_TagString: Untagged
@@ -584,6 +602,22 @@ MonoBehaviour:
   effectText: {fileID: 1888418640559198434}
   priceText: {fileID: 3816480804999402704}
   buyButton: {fileID: 9127424729941272182}
+--- !u!114 &-3662435341558149285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3432104296842778829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8374721128af24ab798e5810ee50d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
+  hoverScale: 1.04
+  pressedScale: 0.9
+  punchScale: 1.1
+  snappiness: 18
 --- !u!1 &5559732476105675263
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,6 +630,7 @@ GameObject:
   - component: {fileID: 5134223329252227412}
   - component: {fileID: 2029346549125364961}
   - component: {fileID: 9127424729941272182}
+  - component: {fileID: 789819646427767518}
   m_Layer: 5
   m_Name: Buy
   m_TagString: Untagged
@@ -704,3 +739,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &789819646427767518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5559732476105675263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8374721128af24ab798e5810ee50d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
+  hoverScale: 1.08
+  pressedScale: 0.9
+  punchScale: 1.16
+  snappiness: 18

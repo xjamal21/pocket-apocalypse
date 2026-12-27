@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 855a89499a4874641a783e513934db98, type: 3}
-  m_Name: New Bite Dash Upgrade
+  m_Name: Second Chance
   m_EditorClassIdentifier: Assembly-CSharp::BiteDashUpgrade
-  upgradeName: Dash Phase
-  shortEffectText: 'Dash through foes and hits '
-  icon: {fileID: -4963294347516466328, guid: dc51e491edc20fc4ca6519aa4796e658, type: 3}
+  upgradeName: Second Chance
+  shortEffectText: Revives you when you die.
+  icon: {fileID: 3601307343003213069, guid: dc51e491edc20fc4ca6519aa4796e658, type: 3}
   upgradeType: 1
-  levelPrices: 90010000i
+  levelPrices: dc050000i
