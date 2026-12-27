@@ -15,4 +15,5 @@ MonoBehaviour:
   upgradeName: Field Magnet
   shortEffectText: Pulls all coins on map
   icon: {fileID: 4425898348040971053, guid: dc51e491edc20fc4ca6519aa4796e658, type: 3}
+  upgradeType: 2
   levelPrices: fa000000i

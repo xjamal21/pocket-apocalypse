@@ -2652,6 +2652,7 @@ MonoBehaviour:
   maxHealth: 100
   invincibilityDuration: 1
   hpSlider: {fileID: 414195093}
+  gameManager: {fileID: 0}
 --- !u!1 &1954905844
 GameObject:
   m_ObjectHideFlags: 0

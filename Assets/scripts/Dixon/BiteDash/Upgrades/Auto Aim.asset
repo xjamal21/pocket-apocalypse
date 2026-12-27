@@ -15,4 +15,5 @@ MonoBehaviour:
   upgradeName: Auto Aim
   shortEffectText: Self locks shots to enemies
   icon: {fileID: 6616201636383791608, guid: dc51e491edc20fc4ca6519aa4796e658, type: 3}
+  upgradeType: 1
   levelPrices: d0070000i

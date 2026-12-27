@@ -15,4 +15,5 @@ MonoBehaviour:
   upgradeName: Extra Dash
   shortEffectText: '+1 Dash Charge '
   icon: {fileID: 5391136340042718656, guid: dc51e491edc20fc4ca6519aa4796e658, type: 3}
+  upgradeType: 1
   levelPrices: 96000000c80000005e010000i

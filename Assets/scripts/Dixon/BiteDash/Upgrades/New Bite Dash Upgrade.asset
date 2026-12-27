@@ -15,4 +15,5 @@ MonoBehaviour:
   upgradeName: Dash Phase
   shortEffectText: 'Dash through foes and hits '
   icon: {fileID: -4963294347516466328, guid: dc51e491edc20fc4ca6519aa4796e658, type: 3}
+  upgradeType: 1
   levelPrices: 90010000i

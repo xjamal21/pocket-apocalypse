@@ -15,4 +15,5 @@ MonoBehaviour:
   upgradeName: Hitbox Trim
   shortEffectText: Smaller hitbox
   icon: {fileID: 1131708470803793227, guid: dc51e491edc20fc4ca6519aa4796e658, type: 3}
+  upgradeType: 1
   levelPrices: f4010000i
