@@ -42,7 +42,6 @@ public class PropRespawner : MonoBehaviour
         {
             if (activePoints[i] == null) continue;
 
-            // Works whether DestructibleProp calls Destroy() or SetActive(false)
             bool isMissing = instances[i] == null || !instances[i].activeInHierarchy;
 
             if (isMissing)

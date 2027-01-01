@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 855a89499a4874641a783e513934db98, type: 3}
   m_Name: Field Magnet
   m_EditorClassIdentifier: Assembly-CSharp::BiteDashUpgrade
+  upgradeId: magnet
   upgradeName: Field Magnet
   shortEffectText: Pulls all coins on map
   icon: {fileID: 4425898348040971053, guid: dc51e491edc20fc4ca6519aa4796e658, type: 3}

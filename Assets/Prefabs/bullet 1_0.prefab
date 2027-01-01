@@ -180,4 +180,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f645846a159e464cbb046bf41e87583, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet2D
+  damage: 25
   maxDistance: 15

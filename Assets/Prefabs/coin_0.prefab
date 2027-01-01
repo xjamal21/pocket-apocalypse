@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 2582222484153966444}
   - component: {fileID: 3111128649950397801}
   - component: {fileID: 2022149349088369228}
-  m_Layer: 0
+  - component: {fileID: 7819178312661715187}
+  m_Layer: 6
   m_Name: coin_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146,6 +147,9 @@ MonoBehaviour:
   coinValue: 10
   popDuration: 0.2
   popArcHeight: 0.25
+  baseMagnetRange: 2.5
+  magnetRange: 2.5
+  magnetSpeed: 10
 --- !u!95 &2022149349088369228
 Animator:
   serializedVersion: 7
@@ -168,3 +172,16 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7819178312661715187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2645390303484598382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 940a9235c3cbda047857fd0c958f8397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BiteDashEffectHandler
+  spawner: {fileID: 0}
